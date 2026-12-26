@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Bella Cucina — Ресторан итальянской кухни</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://cdn.jsdelivr.net/npm/@fontsource/playfair-display@5.0.18/index.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5.0.17/index.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold: #d4a853;
+            --gold-light: #f0d48a;
+            --dark: #1a1a1a;
+            --dark-lighter: #2a2a2a;
+            --cream: #faf5eb;
+            --wine: #722f37;
+            --wine-light: #9b4049;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--dark);
+            color: var(--cream);
+            overflow-x: hidden;
+        }
+
+        /* ===== PAGE TRANSITIONS ===== */
+        .page {
+            display: none;
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== NAVIGATION ===== */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 20px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(180deg, rgba(0,0,0,0.8) 0%, transparent 100%);
+            transition: background 0.3s;
+        }
+
+        nav.scrolled {
+            background: rgba(26, 26, 26, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 30px rgba(0,0,0,0.5);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--gold);
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .logo span {
+            color: var(--cream);
+            font-size: 0.9rem;
+            display: block;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--cream);
+            text-decoration: none;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            position: relative;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background: url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1920&q=80') center/cover;
+            filter: brightness(0.3);
+            transform: scale(1.1);
+            animation: heroZoom 20s ease infinite alternate;
+        }
+
+        @keyframes heroZoom {
+            from { transform: scale(1.1); }
+            to { transform: scale(1.0); }
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(0,0,0,0.3) 0%, rgba(26,26,26,0.8) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 0 20px;
+        }
+
+        .hero-content .subtitle {
+            font-size: 1rem;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 20px;
+            animation: slideUp 1s ease 0.3s both;
+        }
+
+        .hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            animation: slideUp 1s ease 0.5s both;
+        }
+
+        .hero-content h1 em {
+            color: var(--gold);
+            font-style: italic;
+        }
+
+        .hero-content .description {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: rgba(250, 245, 235, 0.8);
+            margin-bottom: 50px;
+            animation: slideUp 1s ease 0.7s both;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: slideUp 1s ease 0.9s both;
+        }
+
+        .btn {
+            padding: 18px 50px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: var(--gold);
+            color: var(--dark);
+        }
+
+        .btn-primary:hover {
+            background: var(--gold-light);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 40px rgba(212, 168, 83, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--cream);
+            border: 2px solid var(--gold);
+        }
+
+        .btn-secondary:hover {
+            background: var(--gold);
+            color: var(--dark);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 40px rgba(212, 168, 83, 0.3);
+        }
+
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:active::after {
+            width: 300px;
+            height: 300px;
+        }
+
+        /* ===== SCROLL INDICATOR ===== */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            animation: bounce 2s ease infinite;
+        }
+
+        .scroll-indicator .mouse {
+            width: 26px;
+            height: 40px;
+            border: 2px solid var(--gold);
+            border-radius: 13px;
+            position: relative;
+        }
+
+        .scroll-indicator .mouse::after {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: 8px;
+            background: var(--gold);
+            border-radius: 2px;
+            animation: scrollWheel 2s ease infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        @keyframes scrollWheel {
+            0% { opacity: 1; top: 8px; }
+            100% { opacity: 0; top: 20px; }
+        }
+
+        /* ===== FEATURES SECTION ===== */
+        .features {
+            padding: 100px 60px;
+            background: var(--dark);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 50px 30px;
+            border: 1px solid rgba(212, 168, 83, 0.2);
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 168, 83, 0.05), transparent);
+            transition: left 0.6s;
+        }
+
+        .feature-card:hover::before {
+            left: 100%;
+        }
+
+        .feature-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: var(--gold);
+        }
+
+        .feature-card p {
+            color: rgba(250, 245, 235, 0.6);
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+
+        /* ===== SECTION HEADERS ===== */
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header .label {
+            font-size: 0.85rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+
+        .section-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .section-header .divider {
+            width: 60px;
+            height: 2px;
+            background: var(--gold);
+            margin: 0 auto;
+        }
+
+        /* ===== MENU PAGE ===== */
+        .menu-hero {
+            height: 50vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .menu-hero-bg {
+            position: absolute;
+            inset: 0;
+            background: url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1920&q=80') center/cover;
+            filter: brightness(0.25);
+        }
+
+        .menu-hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(26,26,26,0.3) 0%, var(--dark) 100%);
+        }
+
+        .menu-hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .menu-hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            margin-bottom: 15px;
+        }
+
+        .menu-hero-content p {
+            color: var(--gold);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        /* Menu Categories */
+        .menu-section {
+            padding: 80px 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .menu-category {
+            margin-bottom: 80px;
+        }
+
+        .menu-category-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--gold);
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .menu-category-title::after {
+            content: '✦';
+            display: block;
+            margin-top: 10px;
+            font-size: 0.8rem;
+            color: var(--gold);
+        }
+
+        .menu-items {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .menu-item {
+            display: flex;
+            gap: 20px;
+            padding: 25px;
+            border: 1px solid rgba(212, 168, 83, 0.15);
+            transition: all 0.3s;
+            background: rgba(255,255,255,0.02);
+        }
+
+        .menu-item:hover {
+            border-color: var(--gold);
+            background: rgba(212, 168, 83, 0.05);
+            transform: translateX(5px);
+        }
+
+        .menu-item-img {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            object-fit: cover;
+            flex-shrink: 0;
+            border: 2px solid var(--gold);
+        }
+
+        .menu-item-info {
+            flex: 1;
+        }
+
+        .menu-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 8px;
+        }
+
+        .menu-item-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            color: var(--cream);
+        }
+
+        .menu-item-price {
+            color: var(--gold);
+            font-size: 1.1rem;
+            font-weight: 600;
+            white-space: nowrap;
+            margin-left: 15px;
+        }
+
+        .menu-item-dots {
+            flex: 1;
+            border-bottom: 1px dashed rgba(212, 168, 83, 0.3);
+            margin: 0 10px;
+            min-width: 20px;
+            align-self: end;
+            margin-bottom: 5px;
+        }
+
+        .menu-item-desc {
+            color: rgba(250, 245, 235, 0.5);
+            font-size: 0.85rem;
+            line-height: 1.6;
+        }
+
+        /* ===== HISTORY PAGE ===== */
+        .history-hero {
+            height: 50vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .history-hero-bg {
+            position: absolute;
+            inset: 0;
+            background: url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1920&q=80') center/cover;
+            filter: brightness(0.25);
+        }
+
+        .history-hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(26,26,26,0.3) 0%, var(--dark) 100%);
+        }
+
+        .history-hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .history-hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            margin-bottom: 15px;
+        }
+
+        .history-hero-content p {
+            color: var(--gold);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        /* Timeline */
+        .history-section {
+            padding: 80px 60px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 60px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, var(--gold), rgba(212, 168, 83, 0.2));
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 60px;
+            padding: 35px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(212, 168, 83, 0.15);
+            transition: all 0.4s;
+        }
+
+        .timeline-item:hover {
+            border-color: var(--gold);
+            background: rgba(212, 168, 83, 0.05);
+            transform: translateX(10px);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -48px;
+            top: 40px;
+            width: 16px;
+            height: 16px;
+            background: var(--gold);
+            border-radius: 50%;
+            border: 3px solid var(--dark);
+            box-shadow: 0 0 20px rgba(212, 168, 83, 0.4);
+        }
+
+        .timeline-year {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+
+        .timeline-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+        }
+
+        .timeline-text {
+            color: rgba(250, 245, 235, 0.7);
+            line-height: 1.9;
+            font-size: 0.95rem;
+        }
+
+        .timeline-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            margin-top: 20px;
+            border: 1px solid rgba(212, 168, 83, 0.2);
+        }
+
+        /* Story Section */
+        .story-section {
+            padding: 80px 60px;
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .story-section .quote {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-style: italic;
+            color: var(--gold);
+            line-height: 1.6;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .story-section .quote::before {
+            content: '"';
+            font-size: 6rem;
+            position: absolute;
+            top: -30px;
+            left: -20px;
+            color: rgba(212, 168, 83, 0.2);
+            font-family: 'Playfair Display', serif;
+        }
+
+        .story-section .author {
+            color: rgba(250, 245, 235, 0.5);
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            padding: 60px;
+            border-top: 1px solid rgba(212, 168, 83, 0.2);
+            text-align: center;
+            background: rgba(0,0,0,0.3);
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+
+        .footer-info {
+            color: rgba(250, 245, 235, 0.5);
+            line-height: 2;
+            font-size: 0.9rem;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .footer-social a {
+            width: 45px;
+            height: 45px;
+            border: 1px solid rgba(212, 168, 83, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 1.2rem;
+        }
+
+        .footer-social a:hover {
+            background: var(--gold);
+            color: var(--dark);
+            transform: translateY(-3px);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            nav {
+                padding: 15px 20px;
+            }
+
+            .nav-links {
+                gap: 20px;
+            }
+
+            .nav-links a {
+                font-size: 0.75rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2.8rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .menu-items {
+                grid-template-columns: 1fr;
+            }
+
+            .menu-section,
+            .history-section,
+            .story-section {
+                padding: 60px 20px;
+            }
+
+            .menu-hero-content h1,
+            .history-hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .timeline {
+                padding-left: 40px;
+            }
+
+            .timeline::before {
+                left: 10px;
+            }
+
+            .timeline-item::before {
+                left: -38px;
+            }
+        }
+
+        /* ===== PARTICLES ===== */
+        .particles {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: var(--gold);
+            border-radius: 50%;
+            opacity: 0;
+            animation: particleFloat 8s ease-in-out infinite;
+        }
+
+        @keyframes particleFloat {
+            0% { opacity: 0; transform: translateY(100vh) scale(0); }
+            20% { opacity: 0.6; }
+            80% { opacity: 0.3; }
+            100% { opacity: 0; transform: translateY(-100px) scale(1); }
+        }
+
+        /* Back to top button */
+        .back-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--gold);
+            color: var(--dark);
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+            transition: all 0.3s;
+        }
+
+        .back-top:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(212, 168, 83, 0.4);
+        }
+
+        .back-top.visible {
+            display: flex;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Particles Background -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="logo" onclick="showPage('home')">
+            La Bella Cucina
+            <span>Ristorante</span>
+        </div>
+        <ul class="nav-links">
+            <li><a onclick="showPage('home')">Главная</a></li>
+            <li><a onclick="showPage('menu')">Меню</a></li>
+            <li><a onclick="showPage('history')">История</a></li>
+        </ul>
+    </nav>
+
+    <!-- ===== HOME PAGE ===== -->
+    <div class="page active" id="page-home">
+        <section class="hero">
+            <div class="hero-bg"></div>
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <p class="subtitle">✦ Добро пожаловать ✦</p>
+                <h1>Искусство <em>итальянской</em> кухни</h1>
+                <p class="description">
+                    Откройте для себя мир изысканных вкусов, где каждое блюдо — это история, 
+                    рассказанная руками наших мастеров-поваров. Традиции, страсть и совершенство 
+                    в каждом ингредиенте.
+                </p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="showPage('menu')">🍽️ Меню</button>
+                    <button class="btn btn-secondary" onclick="showPage('history')">📖 История ресторана</button>
+                </div>
+            </div>
+            <div class="scroll-indicator">
+                <div class="mouse"></div>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🌿</div>
+                    <h3>Свежие ингредиенты</h3>
+                    <p>Мы используем только свежие продукты высшего качества, доставленные напрямую из Италии и от местных фермеров</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">👨‍🍳</div>
+                    <h3>Мастера своего дела</h3>
+                    <p>Наши повара — обладатели мишленовских звёзд с многолетним опытом работы в лучших ресторанах Европы</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🍷</div>
+                    <h3>Винная карта</h3>
+                    <p>Более 200 наименований вин из лучших виноделен Италии, Франции и Испании для идеального сопровождения блюд</p>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <div class="footer-logo">La Bella Cucina</div>
+            <div class="footer-info">
+                📍 ул. Пушкина, 15, Москва<br>
+                📞 +7 (495) 123-45-67<br>
+                🕐 Пн-Вс: 12:00 — 23:00
+            </div>
+            <div class="footer-social">
+                <a href="#">✦</a>
+                <a href="#">✦</a>
+                <a href="#">✦</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ===== MENU PAGE ===== -->
+    <div class="page" id="page-menu">
+        <section class="menu-hero">
+            <div class="menu-hero-bg"></div>
+            <div class="menu-hero-overlay"></div>
+            <div class="menu-hero-content">
+                <p class="section-header label">Наше предложение</p>
+                <h1>Меню</h1>
+                <p>Изысканные блюда от шеф-повара</p>
+            </div>
+        </section>
+
+        <section class="menu-section">
+            <!-- Antipasti -->
+            <div class="menu-category">
+                <h2 class="menu-category-title">Антипасти — Закуски</h2>
+                <div class="menu-items">
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1572695157366-5e5c44ec19eb?w=200&q=80" alt="Брускетта" class="menu-item-img">
+                        <div class="menu-item-info">
+                            <div class="menu-item-header">
+                                <span class="menu-item-name">Брускетта классика</span>
+                                <span class="menu-item-dots"></span>
+                                <span class="menu-item-price">590 ₽</span>
+                            </div>
+                            <p class="menu-item-desc">Хрустящий хлеб с томатами, базиликом, чесноком и оливковым маслом extra virgin</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1608897013039-887f21d8c804?w=200&q=80" alt="Карпаччо" class="menu-item-img">
+                        <div class="menu-item-info">
+                            <div class="menu-item-header">
+                                <span class="menu-item-name">Карпаччо из говядины</span>
+                                <span class="menu-item-dots"></span>
+                                <span class="menu-item-price">890 ₽</span>
+                            </div>
+                            <p class="menu-item-desc">Тончайшие ломтики мраморной говядины с рукколой, пармезаном и трюфельным маслом</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1626200419199-391ae4be7a41?w=200&q=80" alt="Капрезе" class="menu-item-img">
+                        <div class="menu-item-info">
+                            <div class="menu-item-header">
+                                <span class="menu-item-name">Капрезе</span>
+                                <span class="menu-item-dots"></span>
+                                <span class="menu-item-price">690 ₽</span>
+                            </div>
+                            <p class="menu-item-desc">Нежная моцарелла буррата с томатами черри, базиликом и бальзамической глазурью</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1625944525533-473f1b3d9684?w=200&q=80" alt="Тартар" class="menu-item-img">
+                        <div class="menu-item-info">
+                            <div class="menu-item-header">
+                                <span class="menu-item-name">Тартар из лосося</span>
+                                <span class="menu-item-dots"></span>
+                                <span class="menu-item-price">950 ₽</span>
+                            </div>
+                            <p class="menu-item-desc">Свежий лосось с авокадо, каперсами, лаймом и хрустящими чипсами из пармезана</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Primi -->
+            <div class="menu-category">
+                <h2 class="menu-category-title">Прими — Первые блюда</h2>
+                <div class="menu-items">
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=200&q=80" alt="Паста" class="menu-item-img">
+                        <div class="menu-item-info">
+                            <div class="menu-item-header">
+                                <span class="menu-item-name">Паппарделле с рагу</span>
+                                <span class="menu-item-dots"></span>
+                                <span class="menu-item-price">890 ₽</span>
+                            </div>
+                            <p class="menu-item-desc">Домашняя паста с томатным рагу из телятины, томлённым 6 часов по тосканскому рецепту</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1633337474564-1d9478ca4e2e?w=200&q=80" alt="Ризотто" class="menu-item-img">
+                        <div class="menu-item-info">
+                            <div class="menu-item-header">
+                                <span class="menu-item-name">Ризотто с белыми грибами</span>
+                                <span class="menu-item-dots"></span>
+                                <span class="menu-item-price">1090 ₽</span>
+                            </div>
+                            <p class="menu-item-desc">Кремовое ризотто карнароли с белыми грибами, трюфельным маслом и пармезаном 24 месяца</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=200&q=80" alt="Суп" class="menu-item-img">
+                        <div class="menu-item-info">
+                            <div class="menu-item-header">
+                                <span class="menu-item-name">Минестроне</span>
+                                <span class="menu-item-dots"></span>
+                                <span class="menu-item-price">490 ₽</span>
+                            </div>
+                            <p class="menu-item-desc">Густой овощной суп с пастой орзо, фасолью, песто и свежеиспечённым фокачча</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1587740908075-9e245070dfaa?w=200&q=80" alt="Лазанья" class="menu-item-img">
+                        <div class="menu-item-info">
+                            <div class="menu-item-header">
+                                <span class="menu-item-name">Лазанья Болоньезе</span>
+                                <span class="menu-item-dots"></span>
+                                <span class="menu-item-price">790 ₽</span>
+                            </div>
+                            <p class="menu-item-desc">Слои домашней пасты с мясным рагу, соусом бешамель и расплавленным пармезаном</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Secondi -->
+            <div class="menu-category">
+                <h2 class="menu-category-title">Секонди — Основные блюда</h2>
+                <div class="menu-items">
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1558030006-450675393462?w=200&q=80" alt="Стейк" class="menu-item-img">
+                        <div class="menu-item-info">
+                            <div class="menu-item-header">
+                                <span class="menu-item-name">Бистекка алла Фьорентина</span>
+                                <span class="menu-item-dots"></span>
+                                <span class="menu-item-price">2490 ₽</span>
+                            </div>
+                            <p class="menu-item-desc">Стейк из мраморной говядины на кости, обжаренный на углях, с розмарином и морской солью</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1534766555764-ce878a5e3a2b?w=200&q=80" alt="Рыба" class="menu-item-img">
+                        <div class="menu-item-info">
+                            <div class="menu-item-header">
+                                <span class="menu-item-name">Бранзино на гриле</span>
+                                <span class="menu-item-dots"></span>
+                                <span class="menu-item-price">1690 ₽</span>
+                            </div>
+                            <p class="menu-item-desc">Целый морской окунь на гриле с лимоном, каперсами и соусом из оливкового масла</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?w=200&q=80" alt="Оссобуко" class="menu-item-img">
+                        <div class="menu-item-info">
+                            <div class="menu-item-header">
+                                <span class="menu-item-name">Оссобуко</span>
+                                <span class="menu-item-dots"></span>
+                                <span class="menu-item-price">1890 ₽</span>
+                            </div>
+                            <p class="menu-item-desc">Томлёная телячья голяшка с соусом гремолата и шафрановым ризотто по-милански</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1625944230945-1b7dd3b949ab?w=200&q=80" alt="Креветки" class="menu-item-img">
+                        <div class="menu-item-info">
+                            <div class="menu-item-header">
+                                <span class="menu-item-name">Креветки скимпи</span>
+                                <span class="menu-item-dots"></span>
+                                <span class="menu-item-price">1390 ₽</span>
+                            </div>
+                            <p class="menu-item-desc">Тигровые креветки в чесночно-винном соусе с перцем чили и свежей петрушкой</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dolci -->
+            <div class="menu-category">
+                <h2 class="menu-category-title">Дольчи — Десерты</h2>
+                <div class="menu-items">
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=200&q=80" alt="Тирамису" class="menu-item-img">
+                        <div class="menu-item-info">
+                            <div class="menu-item-header">
+                                <span class="menu-item-name">Тирамису</span>
+                                <span class="menu-item-dots"></span>
+                                <span class="menu-item-price">490 ₽</span>
+                            </div>
+                            <p class="menu-item-desc">Классический десерт с маскарпоне, савоярди, эспрессо и какао по рецепту 1970 года</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=200&q=80" alt="Панна Котта" class="menu-item-img">
+                        <div class="menu-item-info">
+                            <div class="menu-item-header">
+                                <span class="menu-item-name">Панна Котта</span>
+                                <span class="menu-item-dots"></span>
+                                <span class="menu-item-price">450 ₽</span>
+                            </div>
+                            <p class="menu-item-desc">Нежный сливочный десерт с ванилью из Мадагаскара и соусом из лесных ягод</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=200&q=80" alt="Канноли" class="menu-item-img">
+                        <div class="menu-item-info">
+                            <div class="menu-item-header">
+                                <span class="menu-item-name">Канноли сицилиани</span>
+                                <span class="menu-item-dots"></span>
+                                <span class="menu-item-price">390 ₽</span>
+                            </div>
+                            <p class="menu-item-desc">Хрустящие трубочки с кремом из рикотты, фисташками и засахаренными цукатами</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=200&q=80" alt="Джелато" class="menu-item-img">
+                        <div class="menu-item-info">
+                            <div class="menu-item-header">
+                                <span class="menu-item-name">Джелато артиджианале</span>
+                                <span class="menu-item-dots"></span>
+                                <span class="menu-item-price">350 ₽</span>
+                            </div>
+                            <p class="menu-item-desc">Домашнее мороженое: фисташка, страчателла, лимон-базилик, шоколад-фундук</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <div class="footer-logo">La Bella Cucina</div>
+            <div class="footer-info">
+                📍 ул. Пушкина, 15, Москва<br>
+                📞 +7 (495) 123-45-67<br>
+                🕐 Пн-Вс: 12:00 — 23:00
+            </div>
+        </footer>
+    </div>
+
+    <!-- ===== HISTORY PAGE ===== -->
+    <div class="page" id="page-history">
+        <section class="history-hero">
+            <div class="history-hero-bg"></div>
+            <div class="history-hero-overlay"></div>
+            <div class="history-hero-content">
+                <p class="section-header label">Наш путь</p>
+                <h1>История ресторана</h1>
+                <p>Традиции, рождённые из любви к кухне</p>
+            </div>
+        </section>
+
+        <section class="story-section">
+            <p class="quote">
+                Каждый рецепт — это письмо из прошлого, каждый ингредиент — строка в истории нашей семьи
+            </p>
+            <p class="author">— Марко Россини, основатель</p>
+        </section>
+
+        <section class="history-section">
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-year">1998</div>
+                    <h3 class="timeline-title">Начало пути</h3>
+                    <p class="timeline-text">
+                        Марко Россини, потомственный повар из Тосканы, влюбился в Россию и решил поделиться 
+                        секретами итальянской кухни. С маленькой семейной траттории на 12 столиков началась 
+                        история La Bella Cucina. Первые рецепты были привезены из семейной книги рецептов 
+                        бабушки Марии, которой было уже больше 100 лет.
+                    </p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-year">2003</div>
+                    <h3 class="timeline-title">Первое признание</h3>
+                    <p class="timeline-text">
+                        Ресторан получил первую награду — «Лучший итальянский ресторан года» по версии 
+                        журнала «Гастроном». Именно тогда Марко решил расширить меню, добавив блюда 
+                        из разных регионов Италии — от сицилийской кухни до блюд северного Пьемонта. 
+                        Команда выросла до 15 человек.
+                    </p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-year">2010</div>
+                    <h3 class="timeline-title">Новое пространство</h3>
+                    <p class="timeline-text">
+                        La Bella Cucina переехала в просторное помещение на улице Пушкина. Новый ресторан 
+                        был спроектирован итальянским архитектором Джованни Баттиста и воплощает атмосферу 
+                        флорентийского палаццо XV века. Открыта собственная пекарня и паста-лаборатория, 
+                        где каждый день изготавливается свежая паста.
+                    </p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-year">2016</div>
+                    <h3 class="timeline-title">Мишленовская звезда</h3>
+                    <p class="timeline-text">
+                        Знаковое событие в истории ресторана — получение звезды Мишлен. Шеф-повар Лука 
+                        Моретти представил инновационное меню, сочетающее итальянские традиции с русскими 
+                        сезонными продуктами. Винная погребная коллекция насчитывает более 2000 бутылок 
+                        из лучших виноделен мира.
+                    </p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-year">2020</div>
+                    <h3 class="timeline-title">Кулинарная академия</h3>
+                    <p class="timeline-text">
+                        При ресторане открылась кулинарная академия, где гости могут научиться готовить 
+                        блюда итальянской кухни под руководством наших шеф-поваров. Запущена программа 
+                        обмена с ресторанами в Риме, Милане и Неаполе. Начато сотрудничество с фермерами 
+                        Краснодарского края для поставки органических продуктов.
+                    </p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-year">2026</div>
+                    <h3 class="timeline-title">Сегодня</h3>
+                    <p class="timeline-text">
+                        Сегодня La Bella Cucina — это не просто ресторан, а место, где рождаются воспоминания. 
+                        Мы продолжаем хранить семейные рецепты, готовить с любовью и встречать каждого гостя 
+                        как члена большой итальянской семьи. Наша миссия — дарить радость через еду, 
+                        объединять людей за столом и создавать незабываемые вечера.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="story-section" style="padding-bottom: 100px;">
+            <p class="quote">
+                Мы не просто готовим еду — мы создаём моменты, которые становятся частью вашей истории
+            </p>
+            <p class="author">— Команда La Bella Cucina</p>
+        </footer>
+
+        <footer>
+            <div class="footer-logo">La Bella Cucina</div>
+            <div class="footer-info">
+                📍 ул. Пушкина, 15, Москва<br>
+                📞 +7 (495) 123-45-67<br>
+                🕐 Пн-Вс: 12:00 — 23:00
+            </div>
+        </footer>
+    </div>
+
+    <!-- Back to Top -->
+    <button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+    <script>
+        // Page Navigation
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page-' + pageId).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            const backTop = document.getElementById('backTop');
+            
+            if (window.scrollY > 100) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+
+            if (window.scrollY > 500) {
+                backTop.classList.add('visible');
+            } else {
+                backTop.classList.remove('visible');
+            }
+        });
+
+        // Create particles
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 8 + 's';
+                particle.style.animationDuration = (6 + Math.random() * 6) + 's';
+                particle.style.width = (2 + Math.random() * 3) + 'px';
+                particle.style.height = particle.style.width;
+                container.appendChild(particle);
+            }
+        }
+
+        createParticles();
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.feature-card, .menu-item, .timeline-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
